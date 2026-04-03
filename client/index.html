@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini NOC Dashboard</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <span class="icon">🛰️</span>
+        <h1>Connexion  Dashboard</h1>
+      </div>
+      <div class="status-badge" id="global-status">
+        <span class="status-dot"></span>
+        <span class="status-text">INITIALISATION</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <div class="card metric-card">
+        <div class="card-icon traffic-icon">📶</div>
+        <div class="card-content">
+          <h3>Traffic</h3>
+          <p class="value"><span id="traffic">0</span> <span class="unit">Mbps</span></p>
+        </div>
+      </div>
+      
+      <div class="card metric-card">
+        <div class="card-icon latency-icon">⏱️</div>
+        <div class="card-content">
+          <h3>Latence</h3>
+          <p class="value"><span id="latence">0</span> <span class="unit">ms</span></p>
+        </div>
+      </div>
+
+      <div class="card metric-card">
+        <div class="card-icon error-icon">⚠️</div>
+        <div class="card-content">
+          <h3>Taux d'erreur</h3>
+          <p class="value"><span id="tauxErreur">0</span></p>
+        </div>
+      </div>
+
+      <div class="card metric-card">
+        <div class="card-icon avail-icon">🟢</div>
+        <div class="card-content">
+          <h3>Disponibilité</h3>
+          <p class="value" id="disponibilite">-</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Main Script -->
+    <script src="app.js"></script>
+  </body>
+</html>
